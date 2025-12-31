@@ -1,0 +1,39 @@
+{
+  "name": "backend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/backend/src",
+  "projectType": "application",
+  "tags": ["scope:backend", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "powershell -Command \"$javaExe = (Get-Command java -ErrorAction SilentlyContinue).Source; if ($javaExe) { $javaDir = Split-Path $javaExe; if ($javaDir -like '*javapath*') { $env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21' } else { $env:JAVA_HOME = Split-Path $javaDir } }; .\\mvnw.cmd clean package -DskipTests\"",
+        "cwd": "apps/backend"
+      },
+      "outputs": ["{projectRoot}/target"]
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "powershell -ExecutionPolicy Bypass -File run-spring-boot.ps1",
+        "cwd": "apps/backend"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "powershell -Command \"$javaExe = (Get-Command java -ErrorAction SilentlyContinue).Source; if ($javaExe) { $javaDir = Split-Path $javaExe; if ($javaDir -like '*javapath*') { $env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21' } else { $env:JAVA_HOME = Split-Path $javaDir } }; .\\mvnw.cmd test\"",
+        "cwd": "apps/backend"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "powershell -Command \"$javaExe = (Get-Command java -ErrorAction SilentlyContinue).Source; if ($javaExe) { $javaDir = Split-Path $javaExe; if ($javaDir -like '*javapath*') { $env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21' } else { $env:JAVA_HOME = Split-Path $javaDir } }; .\\mvnw.cmd clean\"",
+        "cwd": "apps/backend"
+      }
+    }
+  }
+}
+
